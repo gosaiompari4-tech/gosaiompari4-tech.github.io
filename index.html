@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual FX — High-Retention Video Editing Studio</title>
+  <meta name="description" content="Visual FX turns raw clips into viral, high-retention Instagram Reels, YouTube Shorts, and promotional videos." />
+
+  <!-- Custom Visual FX Geometric SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23A3E635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2309090B'/%3E%3Cpath d='M16 14L52 32L16 50V14Z' fill='none' stroke='url(%23g)' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M23 23L29 41L35 23M37 23H44M37 32H42M37 23V41' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            purpleAccent: '#8B5CF6',
+            limeAccent: '#A3E635',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090B;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.09);
+      --purple: #8B5CF6;
+      --lime: #A3E635;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: #FAFAFA;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+    }
+
+    /* Ambient Background Glows */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(139, 92, 246, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 22%, rgba(163, 230, 53, 0.08), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(139, 92, 246, 0.10), transparent 45%);
+    }
+
+    /* Glassmorphism Surface */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 40px -15px rgba(0, 0, 0, 0.7);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.45);
+      box-shadow: 0 16px 48px -12px rgba(139, 92, 246, 0.24);
+    }
+
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-glow {
+      background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.42);
+      transition: all 0.25s ease;
+    }
+
+    .btn-glow:hover {
+      box-shadow: 0 0 34px rgba(139, 92, 246, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .btn-lime {
+      background: #A3E635;
+      color: #09090B;
+      box-shadow: 0 0 24px rgba(163, 230, 53, 0.3);
+      transition: all 0.25s ease;
+    }
+
+    .btn-lime:hover {
+      background: #BEF264;
+      box-shadow: 0 0 32px rgba(163, 230, 53, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #FFFFFF 0%, #C4B5FD 48%, #A3E635 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Animated subtle studio grid for empty reel frames */
+    .studio-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(139, 92, 246, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.65);
+    }
+
+    /* FAQ Accordion animation */
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
+    .faq-item[data-open="true"] .faq-content {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-item[data-open="true"] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Hide scrollbar for mobile horizontal snaps if needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purpleAccent/30 selection:text-white">
+  <div class="ambient-bg"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-[90] hidden max-w-sm rounded-xl border border-limeAccent/40 bg-[#111115]/95 px-4 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-xl transition-all">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block h-2.5 w-2.5 rounded-full bg-limeAccent"></span>
+      <span id="toastMessage">Saved successfully</span>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="glass-nav sticky top-0 z-50">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group" aria-label="Visual FX Home">
+        <svg class="h-9 w-9 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vfxLogoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#8B5CF6" />
+              <stop offset="100%" stop-color="#A3E635" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+          <!-- Play-button Prism -->
+          <path d="M16 14L52 32L16 50V14Z" stroke="url(#vfxLogoGrad)" stroke-width="3.6" stroke-linejoin="round" fill="rgba(139,92,246,0.12)" />
+          <!-- Stylized VFX Monogram -->
+          <path d="M22.5 24L27.5 39L32.5 24" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M35.5 24H42.5M35.5 31.5H40.5M35.5 24V39" stroke="#A3E635" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-xl font-bold tracking-tight text-white">Visual <span class="text-limeAccent">FX</span></span>
+          <span class="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">Editing Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden items-center gap-8 md:flex">
+        <a href="#samples" class="text-sm font-medium text-zinc-300 transition hover:text-white">Samples</a>
+        <a href="#pricing" class="text-sm font-medium text-zinc-300 transition hover:text-white">Pricing</a>
+        <a href="#process" class="text-sm font-medium text-zinc-300 transition hover:text-white">Process</a>
+        <a href="#faq" class="text-sm font-medium text-zinc-300 transition hover:text-white">FAQ</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="openCheckoutModal()" class="btn-glow rounded-xl px-4 py-2.5 text-sm font-semibold text-white">
+          Book an Edit
+        </button>
+        <button id="mobileMenuBtn" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-zinc-200 md:hidden" aria-label="Toggle Menu">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-[#09090B]/95 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3">
+        <a href="#samples" onclick="closeMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-white/5">Samples</a>
+        <a href="#pricing" onclick="closeMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-white/5">Pricing</a>
+        <a href="#process" onclick="closeMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-white/5">Process</a>
+        <a href="#faq" onclick="closeMobileMenu()" class="rounded-lg px-3 py-2 text-sm font-medium text-zinc-200 hover:bg-white/5">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <main id="top">
+    <section class="relative mx-auto max-w-7xl px-4 pt-10 pb-20 sm:px-6 lg:px-8 lg:pt-16 lg:pb-28">
+      <div class="grid items-center gap-12 lg:grid-cols-12">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7">
+          <!-- Hero Brand Badge -->
+          <div class="mb-6 inline-flex items-center gap-2.5 rounded-full border border-purpleAccent/40 bg-purpleAccent/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-purple-200 backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-limeAccent opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-limeAccent"></span>
+            </span>
+            <span>Visual FX • Short-Form &amp; Promo Editing Studio</span>
+          </div>
+
+          <h1 class="font-display text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+            <span class="gradient-text">Visual FX</span> — Turning Raw Clips Into Viral, High-Retention Reels
+          </h1>
+
+          <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-300 sm:text-lg">
+            Precision pacing, punchy sound design, and dynamic motion graphics crafted for Instagram Reels, YouTube Shorts, and high-converting promos. Send us raw footage and get scroll-stopping edits built for retention.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#samples" class="btn-lime inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold sm:text-base">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              Watch Samples
+            </a>
+            <a href="#pricing" class="glass-card inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold text-white hover:border-purpleAccent/50 sm:text-base">
+              See Pricing
+              <svg class="h-4 w-4 text-limeAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Studio Highlights (No fake stats) -->
+          <div class="mt-10 grid grid-cols-3 gap-3 border-t border-white/10 pt-7 sm:max-w-lg sm:gap-6">
+            <div>
+              <p class="font-display text-lg font-bold text-white sm:text-xl">9:16 Native</p>
+              <p class="mt-0.5 text-xs text-zinc-400">Reels &amp; Shorts Optimized</p>
+            </div>
+            <div>
+              <p class="font-display text-lg font-bold text-limeAccent sm:text-xl">24–48 Hr</p>
+              <p class="mt-0.5 text-xs text-zinc-400">Fast Turnaround</p>
+            </div>
+            <div>
+              <p class="font-display text-lg font-bold text-purple-300 sm:text-xl">₹200+</p>
+              <p class="mt-0.5 text-xs text-zinc-400">Creator-Friendly Pricing</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Auto-Playing Muted 9:16 Vertical Showreel Card -->
+        <div class="flex justify-center lg:col-span-5 lg:justify-end">
+          <div class="relative w-full max-w-[310px] sm:max-w-[330px]">
+            <!-- Outer Glow -->
+            <div class="absolute -inset-2 rounded-[2.4rem] bg-gradient-to-tr from-purpleAccent/35 via-transparent to-limeAccent/30 blur-2xl"></div>
+
+            <!-- 9:16 Vertical Phone Frame -->
+            <div class="glass-card relative aspect-[9/16] w-full overflow-hidden rounded-[2rem] border border-white/15 bg-black shadow-2xl">
+              <!-- Native HTML5 Video Tag -->
+              <video
+                id="heroShowreelVideo"
+                class="h-full w-full object-cover"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              ></video>
+
+              <!-- Studio Placeholder Overlay (Visible when no showreel URL/file is set yet) -->
+              <div id="heroPlaceholder" class="studio-grid absolute inset-0 flex flex-col items-center justify-between p-6 text-center">
+                <div class="flex w-full items-center justify-between">
+                  <span class="rounded-full border border-white/15 bg-black/60 px-3 py-1 text-[11px] font-semibold text-limeAccent backdrop-blur-md">
+                    9:16 SHOWREEL
+                  </span>
+                  <span class="rounded-full border border-purpleAccent/40 bg-purpleAccent/20 px-2.5 py-1 text-[10px] font-semibold text-purple-200">
+                    Visual FX
+                  </span>
+                </div>
+
+                <div class="flex flex-col items-center">
+                  <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-purpleAccent/40 bg-purpleAccent/15 shadow-lg shadow-purpleAccent/20">
+                    <svg class="h-8 w-8 text-limeAccent" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </div>
+                  <p class="font-display text-lg font-bold text-white">Visual FX Showreel</p>
+                  <p class="mt-1.5 max-w-[220px] text-xs leading-relaxed text-zinc-400">
+                    Upload your main 9:16 showreel MP4 or paste a video link inside the Admin Panel.
+                  </p>
+                </div>
+
+                <div class="w-full space-y-2">
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full w-2/3 animate-pulse rounded-full bg-gradient-to-r from-purpleAccent to-limeAccent"></div>
+                  </div>
+                  <p class="text-[10px] uppercase tracking-widest text-zinc-500">HTML5 Native 9:16 Player Ready</p>
+                </div>
+              </div>
+
+              <!-- Top Glass Bar (visible on video) -->
+              <div class="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between bg-gradient-to-b from-black/75 to-transparent p-4">
+                <span class="rounded-full border border-white/15 bg-black/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur-md">
+                  Visual FX Reel
+                </span>
+                <button
+                  type="button"
+                  id="heroMuteBtn"
+                  onclick="toggleHeroMute()"
+                  class="pointer-events-auto flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition hover:border-limeAccent"
+                  title="Toggle Sound"
+                >
+                  <svg id="heroMuteIcon" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIDEO SAMPLES SHOWCASE ================= -->
+    <section id="samples" class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-limeAccent">Portfolio Showcase</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
+            Watch Our <span class="text-purpleAccent">Editing Tiers</span> In Action
+          </h2>
+          <p class="mt-2 max-w-xl text-sm text-zinc-400 sm:text-base">
+            Every edit plays natively right inside Visual FX. Filter by editing tier or tap any reel to open the full vertical player.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="no-scrollbar flex items-center gap-2 overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.03] p-1.5 backdrop-blur-md">
+          <button onclick="setSampleFilter('All')" data-filter="All" class="filter-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm">All Edits</button>
+          <button onclick="setSampleFilter('Basic')" data-filter="Basic" class="filter-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm">Basic Edits</button>
+          <button onclick="setSampleFilter('Advance')" data-filter="Advance" class="filter-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm">Advance Edits</button>
+          <button onclick="setSampleFilter('Ultra')" data-filter="Ultra" class="filter-tab whitespace-nowrap rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm">Ultra Edits</button>
+        </div>
+      </div>
+
+      <!-- Scalable Unlimited 9:16 Video Grid -->
+      <div id="samplesGrid" class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:gap-6"></div>
+
+      <!-- Empty State if a filter has 0 videos -->
+      <div id="samplesEmpty" class="glass-card mt-10 hidden rounded-2xl p-10 text-center">
+        <p class="font-display text-lg font-bold text-white">No videos in this category yet</p>
+        <p class="mt-1 text-sm text-zinc-400">Open the Admin Panel from the footer lock icon to add sample videos.</p>
+      </div>
+
+      <!-- Load More Pagination Button -->
+      <div id="loadMoreWrap" class="mt-10 hidden text-center">
+        <button onclick="loadMoreSamples()" class="glass-card inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm font-semibold text-white hover:border-limeAccent/50">
+          <
